@@ -2,9 +2,16 @@ name: PHP syntax
 
 on:
   push:
-    branches: [ master ]
+    branches: [ master, develop ]
   pull_request:
-    branches: [ master ]
+    branches: [ master, develop ]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: php-syntax-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   build:
@@ -13,7 +20,6 @@ jobs:
     - name: Checkout code
       uses: actions/checkout@v7
     - name: Checking PHP syntax error
-      uses: overtrue/phplint@master
-      with:
-        path: .
-        options: --exclude=*.log
+      run: |
+        find . -name '*.php' -not -path './vendor/*' -not -path './node_modules/*' -print0 \
+          | xargs -0 -n1 php -l

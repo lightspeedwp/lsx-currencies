@@ -1,6 +1,16 @@
 on: pull_request
 
 name: Inspections
+
+permissions:
+  contents: read
+  pull-requests: write
+  statuses: write
+
+concurrency:
+  group: phpcs-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   runPHPCSInspection:
     name: Run PHPCS inspection
@@ -12,7 +22,9 @@ jobs:
     - name: Run PHPCS inspection
       uses: rtCamp/action-phpcs-code-review@v3.1.1
       env:
-        GH_BOT_TOKEN: ${{ secrets.GH_BOT_TOKEN }}
+        # Prefer the dedicated bot token; fall back to the workflow token so
+        # the inspection still runs when GH_BOT_TOKEN is not configured.
+        GH_BOT_TOKEN: ${{ secrets.GH_BOT_TOKEN || secrets.GITHUB_TOKEN }}
         SKIP_FOLDERS: "tests,.github"
         PHPCS_SNIFFS_EXCLUDE: "WordPress.Files.FileName"
       with:
