@@ -28,7 +28,7 @@
   },
   "homepage": "https://github.com/lightspeeddevelopment/lsx-currencies#readme",
   "devDependencies": {
-    "@wordpress/scripts": "^37.3.0"
+    "@wordpress/scripts": "^38.0.0"
   },
   "dependencies": {
     "acorn": "^8.0.1",
